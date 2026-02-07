@@ -1,0 +1,15 @@
+const mongoose = require("mongoose");
+
+async function connectDB(uri) {
+  if (!uri) {
+    throw new Error("MONGODB_URI is missing. Check your .env file.");
+  }
+
+  mongoose.set("strictQuery", true);
+
+  console.log("Connecting to MongoDB...");
+  await mongoose.connect(uri);
+  console.log("✅ MongoDB connected");
+}
+
+module.exports = { connectDB };
